@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HarvestCircle – Business Model Canvas</title>
+<style>
+  @page { size: A4 landscape; margin: 8mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1f2d1f; background: #fff; }
+  .page { width: 281mm; height: 192mm; margin: 0 auto; display: flex; flex-direction: column; }
+  header { display: flex; justify-content: space-between; align-items: baseline;
+           border-bottom: 3px solid #2e7d32; padding: 0 2mm 1.5mm; margin-bottom: 2mm; }
+  header h1 { font-size: 15pt; margin: 0; color: #1b5e20; }
+  header h1 span { color: #c98a00; }
+  header p { margin: 0; font-size: 7.5pt; color: #555; }
+  .grid { flex: 1; display: grid; gap: 1.6mm;
+          grid-template-columns: repeat(10, 1fr);
+          grid-template-rows: 1fr 1fr 0.78fr;
+          grid-template-areas:
+            "kp kp ka ka vp vp cr cr cs cs"
+            "kp kp kr kr vp vp ch ch cs cs"
+            "co co co co co rs rs rs rs rs"; }
+  .box { border: 1.2px solid #2e7d32; border-radius: 2.5mm; padding: 1.8mm 2.2mm; overflow: hidden;
+         background: #f7fbf5; }
+  .box h2 { margin: 0 0 1.4mm; font-size: 9.6pt; text-transform: uppercase; letter-spacing: .3px; color: #1b5e20;
+            border-bottom: 1px solid #c8e6c9; padding-bottom: .6mm; }
+  .box h2 small { font-weight: normal; color: #c98a00; text-transform: none; }
+  ul { margin: 0; padding-left: 3.6mm; }
+  li { font-size: 8.3pt; line-height: 1.3; margin-bottom: .8mm; }
+  .vp { background: #fff8e1; border-color: #c98a00; }
+  .vp h2 { color: #8a5d00; border-color: #ffe082; }
+  .tag { display: inline-block; font-size: 6pt; padding: 0 1.2mm; border-radius: 1mm; background: #2e7d32;
+         color: #fff; vertical-align: middle; }
+  .tag.p { background: #c98a00; }
+  footer { font-size: 6.4pt; color: #666; padding-top: 1.2mm; }
+  .kp { grid-area: kp; } .ka { grid-area: ka; } .kr { grid-area: kr; } .vp { grid-area: vp; }
+  .cr { grid-area: cr; } .ch { grid-area: ch; } .cs { grid-area: cs; } .co { grid-area: co; } .rs { grid-area: rs; }
+  @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Harvest<span>Circle</span> — Business Model Canvas</h1>
+    <p>Demand-driven farmer-to-consumer marketplace · Pilot cluster: Coimbatore, Tamil Nadu · Dec 2026 · Course prototype (demo data)</p>
+  </header>
+
+  <div class="grid">
+    <section class="box kp"><h2>Key Partners</h2><ul>
+      <li>Farmer Producer Organisations (FPOs) / farmer groups for onboarding &amp; aggregation</li>
+      <li>Uzhavar Sandhai ecosystem (price reference markets, e.g. Vadavalli)</li>
+      <li>data.gov.in / AGMARKNET (open price data)</li>
+      <li>Local delivery agents (two-wheeler / auto)</li>
+      <li>Payment aggregator (UPI-first) &amp; SMS/WhatsApp provider <span class="tag p">planned</span></li>
+      <li>Cloud host; OpenStreetMap / OSRM (or commercial maps at scale)</li>
+      <li>Resident welfare associations for group purchases</li>
+    </ul></section>
+
+    <section class="box ka"><h2>Key Activities</h2><ul>
+      <li>Matching requests to eligible nearby farmers; transparent ranking</li>
+      <li>Atomic stock reservation, order state machine, QR/OTP delivery</li>
+      <li>GRU price-forecast training &amp; serving from AGMARKNET data</li>
+      <li>Farmer &amp; agent onboarding (Tamil), agent approval</li>
+      <li>Dispute handling, refunds, quality control</li>
+    </ul></section>
+
+    <section class="box kr"><h2>Key Resources</h2><ul>
+      <li>Platform: FastAPI + React app, PostgreSQL, WebSocket tracking</li>
+      <li>GRU quantile forecaster (6,589 params, 1.86 ms CPU)</li>
+      <li>Cleaned price dataset: 59,644 rows, 92 series, 31 markets</li>
+      <li>Network of verified farmers and agents in the cluster</li>
+      <li>Reliability &amp; rating history</li>
+    </ul></section>
+
+    <section class="box vp"><h2>Value Propositions</h2><ul>
+      <li><b>Farmers:</b> see real nearby demand <i>before</i> harvesting; set <b>your own price</b>; 7-day AI price range (P10–P50–P90) from the nearest market; no cut taken from your price</li>
+      <li><b>Small/marginal farmers:</b> disclosed ranking boost (≤ 2 ha)</li>
+      <li><b>Households:</b> fresh produce from named nearby farmers; compare offers with an explainable score; delivery window, live tracking, OTP hand-over</li>
+      <li><b>Neighbourhoods:</b> group purchases where each household sets its own max price; nobody charged if minimums fail</li>
+      <li><b>Agents:</b> nearby jobs with up-front fee; tracking only while on a job</li>
+      <li>Guarantees: no overselling, explicit farmer confirmation, audited status history</li>
+    </ul></section>
+
+    <section class="box cr"><h2>Customer Relationships</h2><ul>
+      <li>Self-service app (English / Tamil)</li>
+      <li>Assisted onboarding for farmers via FPO / field staff</li>
+      <li>In-app + SMS notifications at every step</li>
+      <li>Ratings, reviews, complaints &amp; refunds handled by admins</li>
+    </ul></section>
+
+    <section class="box ch"><h2>Channels</h2><ul>
+      <li>Responsive web app (mobile-first)</li>
+      <li>FPO meetings &amp; Uzhavar Sandhai outreach</li>
+      <li>Resident associations / apartment groups</li>
+      <li>SMS alerts; WhatsApp / voice <span class="tag p">future</span></li>
+    </ul></section>
+
+    <section class="box cs"><h2>Customer Segments</h2><ul>
+      <li><b>Supply side:</b> small &amp; marginal vegetable farmers near urban clusters (initially tomato, onion, brinjal)</li>
+      <li><b>Demand side:</b> urban / peri-urban households</li>
+      <li>Neighbourhood groups &amp; small shops / eateries (larger baskets)</li>
+      <li><b>Workforce:</b> local delivery agents</li>
+      <li><b>Partners as customers:</b> FPOs (future plans)</li>
+    </ul></section>
+
+    <section class="box co"><h2>Cost Structure <small>(see BUSINESS.md — illustrative assumptions only)</small></h2><ul>
+      <li>Cloud hosting: API, managed PostgreSQL, object storage, bandwidth (WebSockets need an always-on process)</li>
+      <li>Payment gateway fees (UPI-first to keep near zero) · SMS / messaging per order</li>
+      <li>Maps &amp; routing at scale (public OSM/OSRM fair-use limits)</li>
+      <li>People: support, dispute handling, agent verification, field onboarding — largest pilot cost</li>
+      <li>ML compute negligible: CPU training 123 s; inference 1.86 ms / forecast, cached per series</li>
+    </ul></section>
+
+    <section class="box rs"><h2>Revenue Streams</h2><ul>
+      <li><span class="tag">implemented</span> <b>3 % buyer-side platform fee</b> on goods value — farmer keeps 100 % of their price</li>
+      <li><span class="tag">implemented</span> Delivery fee shown separately (₹25 + ₹4/km) — passed to agents</li>
+      <li><span class="tag p">proposed</span> Premium farmer tools: extended forecasts, neighbourhood demand insights, price alerts</li>
+      <li><span class="tag p">proposed</span> FPO partnership plans · CSR / grant-funded pilot onboarding</li>
+    </ul></section>
+  </div>
+  <footer>All marketplace data in the prototype is demo data; market prices are real AGMARKNET data (data.gov.in). No market-size or income claims are made. Source: harvestcircle/docs/BUSINESS.md, backend/app/config.py, ml/artifacts/metadata.json.</footer>
+</div>
+</body>
+</html>

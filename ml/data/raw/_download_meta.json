@@ -1,0 +1,67 @@
+{
+  "source": "data.gov.in / AGMARKNET",
+  "resource_id": "35985678-0d79-46b4-9ed6-6f13308a1d24",
+  "downloaded_at": "2026-12-01T20:28:54",
+  "scope": [
+    [
+      "Tomato",
+      "Coimbatore",
+      "Tamil Nadu"
+    ],
+    [
+      "Tomato",
+      "Madurai",
+      "Tamil Nadu"
+    ],
+    [
+      "Tomato",
+      "Salem",
+      "Tamil Nadu"
+    ],
+    [
+      "Tomato",
+      "Dindigul",
+      "Tamil Nadu"
+    ],
+    [
+      "Onion",
+      "Coimbatore",
+      "Tamil Nadu"
+    ],
+    [
+      "Onion",
+      "Madurai",
+      "Tamil Nadu"
+    ],
+    [
+      "Onion",
+      "Salem",
+      "Tamil Nadu"
+    ],
+    [
+      "Onion",
+      "Dindigul",
+      "Tamil Nadu"
+    ],
+    [
+      "Brinjal",
+      "Coimbatore",
+      "Tamil Nadu"
+    ],
+    [
+      "Brinjal",
+      "Madurai",
+      "Tamil Nadu"
+    ],
+    [
+      "Brinjal",
+      "Salem",
+      "Tamil Nadu"
+    ],
+    [
+      "Brinjal",
+      "Dindigul",
+      "Tamil Nadu"
+    ]
+  ]
+}

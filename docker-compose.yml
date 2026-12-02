@@ -1,0 +1,34 @@
+# Full stack on one machine: PostgreSQL (+PostGIS image), API, web.
+#   docker compose up --build      → http://localhost:8080
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: harvest
+      POSTGRES_PASSWORD: harvest
+      POSTGRES_DB: harvestcircle
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U harvest"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: { context: ., dockerfile: deploy/backend.Dockerfile }
+    environment:
+      DATABASE_URL: postgresql+psycopg2://harvest:harvest@db:5432/harvestcircle
+      JWT_SECRET: ${JWT_SECRET:-please-set-a-long-random-secret-in-.env-file-now}
+      CORS_ORIGINS: http://localhost:8080
+      ENVIRONMENT: production
+    depends_on:
+      db: { condition: service_healthy }
+    volumes: [uploads:/app/backend/uploads]
+
+  web:
+    build: { context: ., dockerfile: deploy/frontend.Dockerfile }
+    ports: ["8080:80"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  uploads:

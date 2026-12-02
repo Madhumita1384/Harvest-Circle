@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-leaf-50: #eef8f0;
+  --color-leaf-100: #d6efdb;
+  --color-leaf-200: #ade0b8;
+  --color-leaf-300: #7ccb8f;
+  --color-leaf-400: #4caf66;
+  --color-leaf-500: #2e8f4b;
+  --color-leaf-600: #1f6b3a;
+  --color-leaf-700: #1a5631;
+  --color-leaf-800: #164429;
+  --color-leaf-900: #0f2f1d;
+  --color-turmeric-50: #fff8e6;
+  --color-turmeric-100: #feecbf;
+  --color-turmeric-400: #f2b632;
+  --color-turmeric-500: #d99a12;
+  --color-turmeric-700: #8f5f05;
+  --color-soil-50: #f7f3ef;
+  --color-soil-100: #ece3da;
+  --color-soil-600: #7a5a43;
+  --color-soil-800: #4a3527;
+}
+
+html:lang(ta) body {
+  font-family: "Noto Sans Tamil", "Inter", system-ui, sans-serif;
+}
+
+body {
+  @apply bg-soil-50 text-gray-900 antialiased;
+}
+
+.leaflet-container {
+  font: inherit;
+  z-index: 0;
+}
+
+/* comfortable tap targets on phones */
+@media (pointer: coarse) {
+  button, a, input, select, textarea { min-height: 2.5rem; }
+}

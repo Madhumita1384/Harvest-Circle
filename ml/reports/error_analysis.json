@@ -1,0 +1,190 @@
+{
+  "best_series_1d": {
+    "Onion|Athur(Uzhavar Sandhai)": 42.5,
+    "Onion|RSPuram(Uzhavar Sandhai)": 56.9,
+    "Onion|Hasthampatti(Uzhavar Sandhai)": 57.1,
+    "Onion|Ammapet(Uzhavar Sandhai)": 64.7,
+    "Onion|Kurichi(Uzhavar Sandhai)": 73.4
+  },
+  "worst_series_1d": {
+    "Brinjal|Anaiyur(Uzhavar Sandhai)": 478.1,
+    "Brinjal|Anna nagar(Uzhavar Sandhai)": 514.4,
+    "Brinjal|Vedasanthur(Uzhavar Sandhai)": 515.9,
+    "Onion|Melur(Uzhavar Sandhai)": 566.7,
+    "Brinjal|Dindigul(Uzhavar Sandhai)": 944.9
+  },
+  "largest_errors": [
+    {
+      "key": "Brinjal|Anna nagar(Uzhavar Sandhai)",
+      "origin": "2026-10-10",
+      "h": "6",
+      "actual": "1399.9998779296875",
+      "gru": "3543.8464",
+      "persist": "3374.999",
+      "ape_gru": "153.13191032469922"
+    },
+    {
+      "key": "Tomato|Vedasanthur(Uzhavar Sandhai)",
+      "origin": "2026-06-24",
+      "h": "3",
+      "actual": "1749.999755859375",
+      "gru": "4204.7866",
+      "persist": "4250.0005",
+      "ape_gru": "140.27355472566333"
+    },
+    {
+      "key": "Brinjal|Anna nagar(Uzhavar Sandhai)",
+      "origin": "2026-10-10",
+      "h": "7",
+      "actual": "1500.0001220703125",
+      "gru": "3588.49",
+      "persist": "3374.999",
+      "ape_gru": "139.2326465468224"
+    },
+    {
+      "key": "Tomato|Vedasanthur(Uzhavar Sandhai)",
+      "origin": "2026-06-24",
+      "h": "5",
+      "actual": "1749.999755859375",
+      "gru": "4168.398",
+      "persist": "4250.0005",
+      "ape_gru": "138.19420175700358"
+    },
+    {
+      "key": "Tomato|Vedasanthur(Uzhavar Sandhai)",
+      "origin": "2026-06-24",
+      "h": "6",
+      "actual": "1749.999755859375",
+      "gru": "4165.8467",
+      "persist": "4250.0005",
+      "ape_gru": "138.04841490630787"
+    },
+    {
+      "key": "Tomato|Sundarapuram(Uzhavar Sandhai)",
+      "origin": "2026-07-08",
+      "h": "2",
+      "actual": "1399.9998779296875",
+      "gru": "3231.106",
+      "persist": "3300.0005",
+      "ape_gru": "130.79330276866827"
+    },
+    {
+      "key": "Brinjal|Anna nagar(Uzhavar Sandhai)",
+      "origin": "2026-10-11",
+      "h": "5",
+      "actual": "1399.9998779296875",
+      "gru": "3175.5322",
+      "persist": "2825.0002",
+      "ape_gru": "126.82375024621149"
+    },
+    {
+      "key": "Brinjal|Anna nagar(Uzhavar Sandhai)",
+      "origin": "2026-11-23",
+      "h": "6",
+      "actual": "2750.00048828125",
+      "gru": "6227.5913",
+      "persist": "6300.003",
+      "ape_gru": "126.45782555791449"
+    },
+    {
+      "key": "Tomato|Sooramangalam(Uzhavar Sandhai)",
+      "origin": "2026-06-19",
+      "h": "6",
+      "actual": "1250.0001220703125",
+      "gru": "2756.0957",
+      "persist": "2750.0005",
+      "ape_gru": "120.48763471800443"
+    },
+    {
+      "key": "Tomato|Sooramangalam(Uzhavar Sandhai)",
+      "origin": "2026-06-18",
+      "h": "7",
+      "actual": "1250.0001220703125",
+      "gru": "2751.5627",
+      "persist": "2750.0005",
+      "ape_gru": "120.12499803466817"
+    }
+  ],
+  "accurate_examples": [
+    {
+      "key": "Brinjal|Ammapet(Uzhavar Sandhai)",
+      "origin": "2026-09-20",
+      "h": "1",
+      "actual": "3099.998291015625",
+      "gru": "3099.9983",
+      "ape_gru": "0.0"
+    },
+    {
+      "key": "Brinjal|Chinnalapatti(Uzhavar Sandhai)",
+      "origin": "2026-07-14",
+      "h": "1",
+      "actual": "8499.9970703125",
+      "gru": "8499.997",
+      "ape_gru": "0.0"
+    },
+    {
+      "key": "Brinjal|Edapadi (Uzhavar Sandhai)",
+      "origin": "2026-07-18",
+      "h": "1",
+      "actual": "4749.998046875",
+      "gru": "4749.998",
+      "ape_gru": "0.0"
+    },
+    {
+      "key": "Brinjal|Jalagandapuram(Uzhavar Sandhai)",
+      "origin": "2026-06-14",
+      "h": "1",
+      "actual": "4750.0029296875",
+      "gru": "4750.003",
+      "ape_gru": "0.0"
+    },
+    {
+      "key": "Brinjal|Jalagandapuram(Uzhavar Sandhai)",
+      "origin": "2026-09-26",
+      "h": "1",
+      "actual": "3200.001953125",
+      "gru": "3200.002",
+      "ape_gru": "0.0"
+    },
+    {
+      "key": "Brinjal|Melur(Uzhavar Sandhai)",
+      "origin": "2026-06-28",
+      "h": "1",
+      "actual": "4899.99853515625",
+      "gru": "4899.9985",
+      "ape_gru": "0.0"
+    },
+    {
+      "key": "Brinjal|Melur(Uzhavar Sandhai)",
+      "origin": "2026-08-31",
+      "h": "1",
+      "actual": "3300.00048828125",
+      "gru": "3300.0005",
+      "ape_gru": "0.0"
+    },
+    {
+      "key": "Brinjal|Mettupalayam(Uzhavar Sandhai)",
+      "origin": "2026-10-08",
+      "h": "1",
+      "actual": "3200.001953125",
+      "gru": "3200.002",
+      "ape_gru": "0.0"
+    },
+    {
+      "key": "Brinjal|RSPuram(Uzhavar Sandhai)",
+      "origin": "2026-07-12",
+      "h": "1",
+      "actual": "4649.998046875",
+      "gru": "4649.998",
+      "ape_gru": "0.0"
+    },
+    {
+      "key": "Brinjal|Sooramangalam(Uzhavar Sandhai)",
+      "origin": "2026-08-09",
+      "h": "1",
+      "actual": "3600.000244140625",
+      "gru": "3600.0002",
+      "ape_gru": "0.0"
+    }
+  ]
+}

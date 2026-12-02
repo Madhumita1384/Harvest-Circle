@@ -1,0 +1,188 @@
+{
+  "Ammapet(Uzhavar Sandhai)": {
+    "lat": 11.658,
+    "lng": 78.181,
+    "district": "Salem",
+    "precision": "locality"
+  },
+  "Anaiyur(Uzhavar Sandhai)": {
+    "lat": 9.962,
+    "lng": 78.113,
+    "district": "Madurai",
+    "precision": "locality"
+  },
+  "Anna nagar(Uzhavar Sandhai)": {
+    "lat": 9.921,
+    "lng": 78.143,
+    "district": "Madurai",
+    "precision": "locality"
+  },
+  "Athur(Uzhavar Sandhai)": {
+    "lat": 11.597,
+    "lng": 78.598,
+    "district": "Salem",
+    "precision": "locality"
+  },
+  "Attayampatti(Uzhavar Sandhai)": {
+    "lat": 11.531,
+    "lng": 78.052,
+    "district": "Salem",
+    "precision": "locality"
+  },
+  "Chinnalapatti(Uzhavar Sandhai)": {
+    "lat": 10.284,
+    "lng": 77.913,
+    "district": "Dindigul",
+    "precision": "locality"
+  },
+  "Chokkikulam(Uzhavar Sandhai)": {
+    "lat": 9.936,
+    "lng": 78.135,
+    "district": "Madurai",
+    "precision": "locality"
+  },
+  "Dindigul(Uzhavar Sandhai)": {
+    "lat": 10.364,
+    "lng": 77.975,
+    "district": "Dindigul",
+    "precision": "locality"
+  },
+  "Edapadi (Uzhavar Sandhai)": {
+    "lat": 11.584,
+    "lng": 77.836,
+    "district": "Salem",
+    "precision": "locality"
+  },
+  "Elampillai(Uzhavar Sandhai)": {
+    "lat": 11.603,
+    "lng": 78.006,
+    "district": "Salem",
+    "precision": "locality"
+  },
+  "Hasthampatti(Uzhavar Sandhai)": {
+    "lat": 11.672,
+    "lng": 78.16,
+    "district": "Salem",
+    "precision": "locality"
+  },
+  "Jalagandapuram(Uzhavar Sandhai)": {
+    "lat": 11.7,
+    "lng": 77.877,
+    "district": "Salem",
+    "precision": "locality"
+  },
+  "Kurichi(Uzhavar Sandhai)": {
+    "lat": 10.962,
+    "lng": 76.962,
+    "district": "Coimbatore",
+    "precision": "locality"
+  },
+  "Melur(Uzhavar Sandhai)": {
+    "lat": 10.032,
+    "lng": 78.338,
+    "district": "Madurai",
+    "precision": "locality"
+  },
+  "Mettupalayam(Uzhavar Sandhai)": {
+    "lat": 11.299,
+    "lng": 76.935,
+    "district": "Coimbatore",
+    "precision": "locality"
+  },
+  "Mettur(Uzhavar Sandhai)": {
+    "lat": 11.786,
+    "lng": 77.801,
+    "district": "Salem",
+    "precision": "locality"
+  },
+  "Palanganatham(Uzhavar Sandhai)": {
+    "lat": 9.902,
+    "lng": 78.1,
+    "district": "Madurai",
+    "precision": "locality"
+  },
+  "Palani(Uzhavar Sandhai)": {
+    "lat": 10.45,
+    "lng": 77.52,
+    "district": "Dindigul",
+    "precision": "locality"
+  },
+  "Pollachi(Uzhavar Sandhai)": {
+    "lat": 10.659,
+    "lng": 77.008,
+    "district": "Coimbatore",
+    "precision": "locality"
+  },
+  "RSPuram(Uzhavar Sandhai)": {
+    "lat": 11.009,
+    "lng": 76.951,
+    "district": "Coimbatore",
+    "precision": "locality"
+  },
+  "Singanallur(Uzhavar Sandhai)": {
+    "lat": 10.999,
+    "lng": 77.032,
+    "district": "Coimbatore",
+    "precision": "locality"
+  },
+  "Sooramangalam(Uzhavar Sandhai)": {
+    "lat": 11.672,
+    "lng": 78.128,
+    "district": "Salem",
+    "precision": "locality"
+  },
+  "Sulur(Uzhavar Sandhai)": {
+    "lat": 11.025,
+    "lng": 77.126,
+    "district": "Coimbatore",
+    "precision": "locality"
+  },
+  "Sundarapuram(Uzhavar Sandhai)": {
+    "lat": 10.958,
+    "lng": 76.972,
+    "district": "Coimbatore",
+    "precision": "locality"
+  },
+  "Thammampatti (Uzhavar Sandhai)": {
+    "lat": 11.438,
+    "lng": 78.483,
+    "district": "Salem",
+    "precision": "locality"
+  },
+  "Thathakapatti(Uzhavar Sandhai)": {
+    "lat": 11.64,
+    "lng": 78.16,
+    "district": "Salem",
+    "precision": "locality"
+  },
+  "Thirumangalam(Uzhavar Sandhai)": {
+    "lat": 9.823,
+    "lng": 77.984,
+    "district": "Madurai",
+    "precision": "locality"
+  },
+  "Udumalpet": {
+    "lat": 10.585,
+    "lng": 77.248,
+    "district": "Coimbatore",
+    "precision": "locality"
+  },
+  "Usilampatty": {
+    "lat": 9.966,
+    "lng": 77.79,
+    "district": "Madurai",
+    "precision": "locality"
+  },
+  "Vadavalli(Uzhavar Sandhai)": {
+    "lat": 11.025,
+    "lng": 76.903,
+    "district": "Coimbatore",
+    "precision": "locality"
+  },
+  "Vedasanthur(Uzhavar Sandhai)": {
+    "lat": 10.531,
+    "lng": 77.95,
+    "district": "Dindigul",
+    "precision": "locality"
+  }
+}

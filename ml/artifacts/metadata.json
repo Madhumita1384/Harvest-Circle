@@ -1,0 +1,685 @@
+{
+  "version": "gru-v2",
+  "selected_experiment": "C_h32_nomonth_reg",
+  "trained_at": "2026-12-01T20:46:18",
+  "data_source": "AGMARKNET \u2014 'Variety-wise Daily Market Prices Data of Commodity', data.gov.in (resource 35985678-0d79-46b4-9ed6-6f13308a1d24)",
+  "scope": {
+    "state": "Tamil Nadu",
+    "districts": [
+      "Coimbatore",
+      "Dindigul",
+      "Madurai",
+      "Salem"
+    ],
+    "commodities": [
+      "Brinjal",
+      "Onion",
+      "Tomato"
+    ],
+    "n_series": 92,
+    "n_markets": 31
+  },
+  "data_last_date": "2026-11-30",
+  "splits": {
+    "train": "2024-06-18 \u2013 2025-12-31",
+    "val": "2026-01-01 \u2013 2026-05-31",
+    "test": "2026-06-01 \u2013 2026-11-30",
+    "windows": {
+      "train": 34371,
+      "val": 4756,
+      "test": 14732
+    }
+  },
+  "features": [
+    "log modal/min/max (standardized per series on training data)",
+    "observed-day mask",
+    "days since last observation",
+    "day-of-week sin/cos",
+    "commodity embedding",
+    "market embedding"
+  ],
+  "not_used": "Market arrival quantities are not present in this data resource.",
+  "window_days": 28,
+  "horizon_days": 7,
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "hparams": {
+    "hidden": 32,
+    "layers": 1,
+    "dropout": 0.3,
+    "emb_c": 4,
+    "emb_m": 4,
+    "n_features": 7
+  },
+  "training": {
+    "epochs_run": 21,
+    "best_val_pinball": 0.09343,
+    "seconds": 123.3,
+    "optimizer": "Adam lr=0.0005, weight_decay=0.0001, batch=256, early stopping patience=8",
+    "selection": "lowest validation P50 MAE among reports/experiments.csv"
+  },
+  "metrics": {
+    "val": {
+      "n_points": 31625,
+      "overall": {
+        "gru": {
+          "MAE": 313.9,
+          "RMSE": 507.6,
+          "MAPE_%": 9.65,
+          "sMAPE_%": 9.94
+        },
+        "persist": {
+          "MAE": 321.6,
+          "RMSE": 528.4,
+          "MAPE_%": 9.86,
+          "sMAPE_%": 10.22
+        },
+        "ma7": {
+          "MAE": 360.3,
+          "RMSE": 567.8,
+          "MAPE_%": 10.88,
+          "sMAPE_%": 11.53
+        },
+        "ma28": {
+          "MAE": 456.9,
+          "RMSE": 713.1,
+          "MAPE_%": 13.69,
+          "sMAPE_%": 15.45
+        }
+      },
+      "by_horizon": {
+        "1": {
+          "gru": {
+            "MAE": 184.9,
+            "RMSE": 332.2,
+            "MAPE_%": 6.02,
+            "sMAPE_%": 6.02
+          },
+          "persist": {
+            "MAE": 184.9,
+            "RMSE": 332.3,
+            "MAPE_%": 6.01,
+            "sMAPE_%": 6.02
+          },
+          "ma7": {
+            "MAE": 268.7,
+            "RMSE": 418.7,
+            "MAPE_%": 8.46,
+            "sMAPE_%": 8.7
+          },
+          "ma28": {
+            "MAE": 392.4,
+            "RMSE": 612.9,
+            "MAPE_%": 12.14,
+            "sMAPE_%": 13.4
+          }
+        },
+        "2": {
+          "gru": {
+            "MAE": 251.8,
+            "RMSE": 411.9,
+            "MAPE_%": 8.09,
+            "sMAPE_%": 8.13
+          },
+          "persist": {
+            "MAE": 253.6,
+            "RMSE": 423.3,
+            "MAPE_%": 8.13,
+            "sMAPE_%": 8.2
+          },
+          "ma7": {
+            "MAE": 302.8,
+            "RMSE": 476.2,
+            "MAPE_%": 9.39,
+            "sMAPE_%": 9.76
+          },
+          "ma28": {
+            "MAE": 412.5,
+            "RMSE": 645.6,
+            "MAPE_%": 12.64,
+            "sMAPE_%": 14.06
+          }
+        },
+        "3": {
+          "gru": {
+            "MAE": 298.2,
+            "RMSE": 474.3,
+            "MAPE_%": 9.36,
+            "sMAPE_%": 9.51
+          },
+          "persist": {
+            "MAE": 303.6,
+            "RMSE": 491.2,
+            "MAPE_%": 9.52,
+            "sMAPE_%": 9.71
+          },
+          "ma7": {
+            "MAE": 335.7,
+            "RMSE": 526.6,
+            "MAPE_%": 10.25,
+            "sMAPE_%": 10.77
+          },
+          "ma28": {
+            "MAE": 436.2,
+            "RMSE": 681.8,
+            "MAPE_%": 13.21,
+            "sMAPE_%": 14.8
+          }
+        },
+        "4": {
+          "gru": {
+            "MAE": 331.4,
+            "RMSE": 518.8,
+            "MAPE_%": 10.18,
+            "sMAPE_%": 10.44
+          },
+          "persist": {
+            "MAE": 339.6,
+            "RMSE": 541.0,
+            "MAPE_%": 10.4,
+            "sMAPE_%": 10.74
+          },
+          "ma7": {
+            "MAE": 365.1,
+            "RMSE": 569.3,
+            "MAPE_%": 11.02,
+            "sMAPE_%": 11.67
+          },
+          "ma28": {
+            "MAE": 458.3,
+            "RMSE": 713.8,
+            "MAPE_%": 13.74,
+            "sMAPE_%": 15.51
+          }
+        },
+        "5": {
+          "gru": {
+            "MAE": 359.2,
+            "RMSE": 559.1,
+            "MAPE_%": 10.89,
+            "sMAPE_%": 11.29
+          },
+          "persist": {
+            "MAE": 371.6,
+            "RMSE": 586.9,
+            "MAPE_%": 11.23,
+            "sMAPE_%": 11.71
+          },
+          "ma7": {
+            "MAE": 392.7,
+            "RMSE": 609.7,
+            "MAPE_%": 11.74,
+            "sMAPE_%": 12.53
+          },
+          "ma28": {
+            "MAE": 479.7,
+            "RMSE": 744.3,
+            "MAPE_%": 14.24,
+            "sMAPE_%": 16.17
+          }
+        },
+        "6": {
+          "gru": {
+            "MAE": 377.1,
+            "RMSE": 582.2,
+            "MAPE_%": 11.34,
+            "sMAPE_%": 11.84
+          },
+          "persist": {
+            "MAE": 391.1,
+            "RMSE": 610.3,
+            "MAPE_%": 11.73,
+            "sMAPE_%": 12.35
+          },
+          "ma7": {
+            "MAE": 416.6,
+            "RMSE": 645.1,
+            "MAPE_%": 12.35,
+            "sMAPE_%": 13.29
+          },
+          "ma28": {
+            "MAE": 498.2,
+            "RMSE": 772.3,
+            "MAPE_%": 14.65,
+            "sMAPE_%": 16.75
+          }
+        },
+        "7": {
+          "gru": {
+            "MAE": 394.9,
+            "RMSE": 614.6,
+            "MAPE_%": 11.7,
+            "sMAPE_%": 12.33
+          },
+          "persist": {
+            "MAE": 407.0,
+            "RMSE": 643.4,
+            "MAPE_%": 12.04,
+            "sMAPE_%": 12.78
+          },
+          "ma7": {
+            "MAE": 440.3,
+            "RMSE": 682.3,
+            "MAPE_%": 12.94,
+            "sMAPE_%": 14.02
+          },
+          "ma28": {
+            "MAE": 520.8,
+            "RMSE": 801.5,
+            "MAPE_%": 15.19,
+            "sMAPE_%": 17.46
+          }
+        }
+      },
+      "by_commodity": {
+        "Brinjal": {
+          "gru": {
+            "MAE": 436.1,
+            "RMSE": 661.1,
+            "MAPE_%": 11.48,
+            "sMAPE_%": 11.61
+          },
+          "persist": {
+            "MAE": 441.7,
+            "RMSE": 689.2,
+            "MAPE_%": 11.56,
+            "sMAPE_%": 11.88
+          },
+          "ma7": {
+            "MAE": 477.8,
+            "RMSE": 718.0,
+            "MAPE_%": 12.22,
+            "sMAPE_%": 12.78
+          },
+          "ma28": {
+            "MAE": 551.2,
+            "RMSE": 783.4,
+            "MAPE_%": 14.1,
+            "sMAPE_%": 15.01
+          }
+        },
+        "Onion": {
+          "gru": {
+            "MAE": 95.7,
+            "RMSE": 165.7,
+            "MAPE_%": 4.0,
+            "sMAPE_%": 3.95
+          },
+          "persist": {
+            "MAE": 92.7,
+            "RMSE": 169.9,
+            "MAPE_%": 3.85,
+            "sMAPE_%": 3.84
+          },
+          "ma7": {
+            "MAE": 98.5,
+            "RMSE": 150.5,
+            "MAPE_%": 4.14,
+            "sMAPE_%": 4.12
+          },
+          "ma28": {
+            "MAE": 118.5,
+            "RMSE": 166.0,
+            "MAPE_%": 5.02,
+            "sMAPE_%": 4.96
+          }
+        },
+        "Tomato": {
+          "gru": {
+            "MAE": 396.9,
+            "RMSE": 547.9,
+            "MAPE_%": 12.99,
+            "sMAPE_%": 13.71
+          },
+          "persist": {
+            "MAE": 415.8,
+            "RMSE": 570.1,
+            "MAPE_%": 13.64,
+            "sMAPE_%": 14.33
+          },
+          "ma7": {
+            "MAE": 485.6,
+            "RMSE": 643.4,
+            "MAPE_%": 15.6,
+            "sMAPE_%": 16.93
+          },
+          "ma28": {
+            "MAE": 670.1,
+            "RMSE": 915.0,
+            "MAPE_%": 20.94,
+            "sMAPE_%": 25.04
+          }
+        }
+      },
+      "interval_p10_p90_coverage_%": 79.3,
+      "interval_mean_width_rs": 1038.7,
+      "direction_accuracy_on_moves_gt2pct_%": 62.4,
+      "gru_mae_improvement_vs_persistence_%": 2.39
+    },
+    "test": {
+      "n_points": 96454,
+      "overall": {
+        "gru": {
+          "MAE": 377.6,
+          "RMSE": 588.5,
+          "MAPE_%": 10.49,
+          "sMAPE_%": 10.37
+        },
+        "persist": {
+          "MAE": 390.1,
+          "RMSE": 622.6,
+          "MAPE_%": 10.87,
+          "sMAPE_%": 10.68
+        },
+        "ma7": {
+          "MAE": 440.5,
+          "RMSE": 648.0,
+          "MAPE_%": 12.33,
+          "sMAPE_%": 12.09
+        },
+        "ma28": {
+          "MAE": 570.3,
+          "RMSE": 784.6,
+          "MAPE_%": 15.96,
+          "sMAPE_%": 15.61
+        }
+      },
+      "by_horizon": {
+        "1": {
+          "gru": {
+            "MAE": 230.3,
+            "RMSE": 430.5,
+            "MAPE_%": 6.3,
+            "sMAPE_%": 6.23
+          },
+          "persist": {
+            "MAE": 230.2,
+            "RMSE": 430.8,
+            "MAPE_%": 6.29,
+            "sMAPE_%": 6.23
+          },
+          "ma7": {
+            "MAE": 336.5,
+            "RMSE": 504.1,
+            "MAPE_%": 9.35,
+            "sMAPE_%": 9.19
+          },
+          "ma28": {
+            "MAE": 507.4,
+            "RMSE": 705.5,
+            "MAPE_%": 14.12,
+            "sMAPE_%": 13.83
+          }
+        },
+        "2": {
+          "gru": {
+            "MAE": 313.9,
+            "RMSE": 518.2,
+            "MAPE_%": 8.65,
+            "sMAPE_%": 8.54
+          },
+          "persist": {
+            "MAE": 317.5,
+            "RMSE": 535.2,
+            "MAPE_%": 8.76,
+            "sMAPE_%": 8.64
+          },
+          "ma7": {
+            "MAE": 378.1,
+            "RMSE": 562.3,
+            "MAPE_%": 10.55,
+            "sMAPE_%": 10.35
+          },
+          "ma28": {
+            "MAE": 529.9,
+            "RMSE": 734.6,
+            "MAPE_%": 14.78,
+            "sMAPE_%": 14.47
+          }
+        },
+        "3": {
+          "gru": {
+            "MAE": 364.4,
+            "RMSE": 570.4,
+            "MAPE_%": 10.07,
+            "sMAPE_%": 9.94
+          },
+          "persist": {
+            "MAE": 375.0,
+            "RMSE": 599.3,
+            "MAPE_%": 10.36,
+            "sMAPE_%": 10.19
+          },
+          "ma7": {
+            "MAE": 414.7,
+            "RMSE": 610.6,
+            "MAPE_%": 11.59,
+            "sMAPE_%": 11.37
+          },
+          "ma28": {
+            "MAE": 552.1,
+            "RMSE": 761.1,
+            "MAPE_%": 15.42,
+            "sMAPE_%": 15.09
+          }
+        },
+        "4": {
+          "gru": {
+            "MAE": 397.9,
+            "RMSE": 601.1,
+            "MAPE_%": 11.08,
+            "sMAPE_%": 10.93
+          },
+          "persist": {
+            "MAE": 412.6,
+            "RMSE": 636.5,
+            "MAPE_%": 11.47,
+            "sMAPE_%": 11.29
+          },
+          "ma7": {
+            "MAE": 447.6,
+            "RMSE": 653.5,
+            "MAPE_%": 12.54,
+            "sMAPE_%": 12.29
+          },
+          "ma28": {
+            "MAE": 573.4,
+            "RMSE": 787.4,
+            "MAPE_%": 16.05,
+            "sMAPE_%": 15.69
+          }
+        },
+        "5": {
+          "gru": {
+            "MAE": 427.8,
+            "RMSE": 631.5,
+            "MAPE_%": 11.89,
+            "sMAPE_%": 11.78
+          },
+          "persist": {
+            "MAE": 446.8,
+            "RMSE": 674.4,
+            "MAPE_%": 12.47,
+            "sMAPE_%": 12.25
+          },
+          "ma7": {
+            "MAE": 478.2,
+            "RMSE": 692.7,
+            "MAPE_%": 13.4,
+            "sMAPE_%": 13.13
+          },
+          "ma28": {
+            "MAE": 592.0,
+            "RMSE": 809.8,
+            "MAPE_%": 16.59,
+            "sMAPE_%": 16.22
+          }
+        },
+        "6": {
+          "gru": {
+            "MAE": 450.5,
+            "RMSE": 658.2,
+            "MAPE_%": 12.6,
+            "sMAPE_%": 12.47
+          },
+          "persist": {
+            "MAE": 469.7,
+            "RMSE": 706.3,
+            "MAPE_%": 13.23,
+            "sMAPE_%": 12.96
+          },
+          "ma7": {
+            "MAE": 504.8,
+            "RMSE": 726.6,
+            "MAPE_%": 14.18,
+            "sMAPE_%": 13.89
+          },
+          "ma28": {
+            "MAE": 611.6,
+            "RMSE": 832.8,
+            "MAPE_%": 17.18,
+            "sMAPE_%": 16.79
+          }
+        },
+        "7": {
+          "gru": {
+            "MAE": 465.4,
+            "RMSE": 678.2,
+            "MAPE_%": 13.01,
+            "sMAPE_%": 12.92
+          },
+          "persist": {
+            "MAE": 486.3,
+            "RMSE": 730.6,
+            "MAPE_%": 13.69,
+            "sMAPE_%": 13.43
+          },
+          "ma7": {
+            "MAE": 529.5,
+            "RMSE": 755.9,
+            "MAPE_%": 14.89,
+            "sMAPE_%": 14.57
+          },
+          "ma28": {
+            "MAE": 629.1,
+            "RMSE": 854.6,
+            "MAPE_%": 17.7,
+            "sMAPE_%": 17.3
+          }
+        }
+      },
+      "by_commodity": {
+        "Brinjal": {
+          "gru": {
+            "MAE": 485.0,
+            "RMSE": 734.1,
+            "MAPE_%": 11.04,
+            "sMAPE_%": 10.86
+          },
+          "persist": {
+            "MAE": 499.6,
+            "RMSE": 786.7,
+            "MAPE_%": 11.44,
+            "sMAPE_%": 11.11
+          },
+          "ma7": {
+            "MAE": 530.9,
+            "RMSE": 780.5,
+            "MAPE_%": 12.23,
+            "sMAPE_%": 11.88
+          },
+          "ma28": {
+            "MAE": 669.6,
+            "RMSE": 918.6,
+            "MAPE_%": 15.15,
+            "sMAPE_%": 15.05
+          }
+        },
+        "Onion": {
+          "gru": {
+            "MAE": 252.6,
+            "RMSE": 449.8,
+            "MAPE_%": 5.35,
+            "sMAPE_%": 5.46
+          },
+          "persist": {
+            "MAE": 252.4,
+            "RMSE": 454.7,
+            "MAPE_%": 5.35,
+            "sMAPE_%": 5.46
+          },
+          "ma7": {
+            "MAE": 299.4,
+            "RMSE": 456.7,
+            "MAPE_%": 6.3,
+            "sMAPE_%": 6.53
+          },
+          "ma28": {
+            "MAE": 490.2,
+            "RMSE": 677.5,
+            "MAPE_%": 10.2,
+            "sMAPE_%": 11.01
+          }
+        },
+        "Tomato": {
+          "gru": {
+            "MAE": 388.0,
+            "RMSE": 543.4,
+            "MAPE_%": 14.45,
+            "sMAPE_%": 14.2
+          },
+          "persist": {
+            "MAE": 409.5,
+            "RMSE": 577.3,
+            "MAPE_%": 15.14,
+            "sMAPE_%": 14.83
+          },
+          "ma7": {
+            "MAE": 480.4,
+            "RMSE": 656.2,
+            "MAPE_%": 17.67,
+            "sMAPE_%": 17.12
+          },
+          "ma28": {
+            "MAE": 548.9,
+            "RMSE": 736.9,
+            "MAPE_%": 21.72,
+            "sMAPE_%": 20.12
+          }
+        }
+      },
+      "interval_p10_p90_coverage_%": 78.6,
+      "interval_mean_width_rs": 1243.3,
+      "direction_accuracy_on_moves_gt2pct_%": 58.8,
+      "gru_mae_improvement_vs_persistence_%": 3.19
+    }
+  },
+  "inference_latency_ms_cpu": 1.86,
+  "cleaning": {
+    "raw_rows": 78743,
+    "unparseable_dates": 0,
+    "exact_duplicates_removed": 3284,
+    "rows_before_min_date": 652,
+    "min_gt_max_swapped": 1,
+    "modal_outside_range_clipped": 0,
+    "same_day_multi_variety_rows": 296,
+    "anomalies_removed": 10,
+    "series_dropped_too_short": 144,
+    "clean_rows": 59644,
+    "series": 92,
+    "date_range": [
+      "2024-06-18",
+      "2026-11-30"
+    ]
+  },
+  "limitations": [
+    "Only ~2.4 years of dense daily data (mid-2024 onward), so yearly seasonality cannot be learned reliably.",
+    "Day-to-day prices are highly persistent; the previous day's price is a very strong baseline.",
+    "Uzhavar Sandhai prices are farmer-market prices fixed daily by market officials; other mandis may differ.",
+    "Forecasts are indicative wholesale references, not guaranteed or retail prices.",
+    "Supply shocks (weather, transport) are not observable from price history alone."
+  ]
+}

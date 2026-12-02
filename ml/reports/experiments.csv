@@ -1,0 +1,5 @@
+name,use_month,lr,weight_decay,hp_hidden,hp_layers,hp_dropout,hp_emb_c,hp_emb_m,epochs,seconds,best_val_pinball,val_MAE_gru,val_MAE_persistence,test_MAE_gru,test_MAE_persistence,test_coverage_%
+A_h64_month,True,0.001,1e-05,64,2,0.2,4,8,9,133.5,0.1061,346.1,321.6,391.4,390.1,74.7
+B_h64_nomonth,False,0.001,1e-05,64,2,0.2,4,8,14,162.1,0.09338,322.5,321.6,381.6,390.1,76.9
+C_h32_nomonth_reg,False,0.0005,0.0001,32,1,0.3,4,4,21,123.3,0.09343,313.9,321.6,377.6,390.1,78.6
+D_h32_month_reg,True,0.0005,0.0001,32,1,0.3,4,4,10,84.2,0.1037,333.5,321.6,390.0,390.1,79.5

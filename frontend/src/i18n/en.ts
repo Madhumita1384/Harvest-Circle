@@ -1,0 +1,56 @@
+// English (base language). Add a new language by copying this file (e.g. hi.ts) and registering it in i18n/index.ts.
+const en = {
+  appName: 'HarvestCircle',
+  tagline: 'Tell nearby farmers what you need. They reply with real offers.',
+  // nav
+  home: 'Home', browse: 'Browse produce', requests: 'My requests', newRequest: 'Request produce', groups: 'Group buys',
+  orders: 'Orders', notifications: 'Notifications', profile: 'Profile', support: 'Help & complaints', logout: 'Log out',
+  dashboard: 'Dashboard', demand: 'Demand near me', inventory: 'My produce', offers: 'My offers', prices: 'Market prices',
+  deliveries: 'Deliveries', earnings: 'Earnings', users: 'Users', agents: 'Delivery agents', complaints: 'Complaints',
+  transactions: 'Transactions', listings: 'Listings', model: 'Price model', insights: 'Price & demand insights',
+  // auth
+  login: 'Log in', register: 'Create account', identifier: 'Email or mobile number', password: 'Password',
+  name: 'Full name', phone: 'Mobile number', email: 'Email', haveAccount: 'Already have an account?',
+  noAccount: 'New to HarvestCircle?', iAmA: 'I am a', farmer: 'Farmer', consumer: 'Buyer', agent: 'Delivery agent',
+  admin: 'Administrator', demoAccounts: 'Demo accounts (password Demo@1234)',
+  // common
+  save: 'Save', cancel: 'Cancel', confirm: 'Confirm', submit: 'Submit', back: 'Back', loading: 'Loading…',
+  retry: 'Try again', search: 'Search', viewAll: 'View all', details: 'Details', close: 'Close', yes: 'Yes', no: 'No',
+  quantity: 'Quantity', unit: 'Unit', price: 'Price', pricePerUnit: 'Price per unit', total: 'Total', crop: 'Crop',
+  variety: 'Variety', anyVariety: 'Any variety', harvestDate: 'Harvest date', distance: 'Distance', date: 'Date',
+  deliveryDate: 'Delivery date', deliveryWindow: 'Delivery time', before: 'before', after: 'after', anyTime: 'Any time',
+  address: 'Address', status: 'Status', km: 'km', demo: 'DEMO', smallFarmer: 'Small/marginal farmer',
+  newFarmer: 'New farmer', useMyLocation: 'Use my GPS location', pickOnMap: 'Tap the map to set the exact point',
+  locationWhy: 'We use your location only to find nearby farmers/buyers and to calculate distance. You can type your address instead.',
+  radius: 'Search radius', budget: 'Budget per unit (optional)', notes: 'Notes for farmers (optional)',
+  allowPartial: 'Allow splitting between farmers', delivery: 'Home delivery', selfPickup: 'I will collect from the farm',
+  notifyWhenAvailable: 'Notify me when matching produce is listed', nothingHere: 'Nothing here yet',
+  goOnline: 'Go online', goOffline: 'Go offline', online: 'Online', offline: 'Offline',
+  // statuses
+  status_open: 'Waiting for offers', status_offers_received: 'Offers received', status_offer_selected: 'Offer selected',
+  status_partially_fulfilled: 'Partly confirmed', status_fulfilled: 'Confirmed', status_expired: 'Expired',
+  status_cancelled: 'Cancelled', status_farmer_confirmation_pending: 'Awaiting farmer confirmation',
+  status_confirmed: 'Confirmed by farmer', status_agent_assigned: 'Agent assigned', status_collected: 'Collected',
+  status_out_for_delivery: 'Out for delivery', status_delivered: 'Delivered', status_farmer_declined: 'Farmer declined',
+  status_disputed: 'Disputed', status_submitted: 'Submitted', status_selected: 'Selected by buyer',
+  status_declined: 'Declined', status_rejected: 'Not selected', status_withdrawn: 'Withdrawn',
+  status_collecting: 'Collecting members', status_offers_open: 'Open for farmer offers', status_awarded: 'Awarded',
+  status_failed: 'Did not reach minimum', status_completed: 'Completed', status_active: 'Active', status_paused: 'Paused',
+  status_sold_out: 'Sold out', status_accepted: 'Accepted', status_picked_up: 'Picked up', status_in_transit: 'On the way',
+  status_pending: 'Pending', status_approved: 'Approved', status_investigating: 'Investigating',
+  status_resolved: 'Resolved', status_paid: 'Paid', status_authorized: 'Payment held', status_refunded: 'Refunded',
+  status_partially_refunded: 'Partly refunded', status_joined: 'Joined', status_allocated: 'Allocated',
+  status_unallocated: 'Not allocated',
+  // landing
+  heroTitle: 'Fresh produce, straight from farmers near you',
+  heroText: 'Post what you need — say 5 kg tomatoes by tomorrow evening. Nearby farmers reply with their real quantity, price and delivery time. You choose. A local delivery partner brings it to your door.',
+  forFarmers: 'For farmers', forBuyers: 'For buyers', forAgents: 'For delivery partners',
+  farmerPitch: 'See what people around you actually need, offer your own price, and get paid for small quantities too.',
+  buyerPitch: 'Request exactly what you need, compare transparent offers, or buy harvested produce right away.',
+  agentPitch: 'Pick up from farms and deliver nearby. Earn per trip; tracking only during active deliveries.',
+  howItWorks: 'How it works', step1: 'You post a request', step2: 'Nearby farmers send offers',
+  step3: 'You compare and choose', step4: 'Farmer confirms & reserves stock', step5: 'Agent picks up with QR and delivers with your OTP',
+  startAs: 'Get started as',
+}
+export default en
+export type Dict = typeof en
