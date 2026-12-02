@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_minutes: int = 60 * 12
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    # If set, the API also serves the built React app from this folder (single-service deployment)
+    static_dir: str = ""
 
     # Storage: "local" (dev) or "s3" (any S3-compatible bucket, e.g. AWS S3 / Cloudflare R2)
     storage_backend: str = "local"
@@ -66,6 +68,11 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     s = Settings()
+    # Some hosts (e.g. Render, Heroku) give "postgres://..." which SQLAlchemy does not accept
+    if s.database_url.startswith("postgres://"):
+        s.database_url = "postgresql+psycopg2://" + s.database_url[len("postgres://"):]
+    elif s.database_url.startswith("postgresql://"):
+        s.database_url = "postgresql+psycopg2://" + s.database_url[len("postgresql://"):]
     if s.environment == "production" and (s.jwt_secret == "dev-only-change-me" or len(s.jwt_secret) < 32):
         raise RuntimeError("Set a strong JWT_SECRET (>= 32 chars) before running in production")
     return s

@@ -15,6 +15,9 @@ backend/uploads/
 *.log
 ml/data/raw/*.partial.jsonl
 
+# Office lock files (created while a document is open)
+~$*
+
 # node
 frontend/node_modules/
 frontend/dist/

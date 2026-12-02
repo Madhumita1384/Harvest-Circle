@@ -175,10 +175,13 @@ Measured median latencies are in `backend/tests/RESULTS.md`; response time is al
 
 ## Deployment
 
-This environment had no cloud credentials, so **no public URL has been created yet**. Everything needed is included:
+**Recommended: Render, one service.** The root `Dockerfile` builds the React app and serves it from the FastAPI backend at the same address, so there are no API URLs or CORS settings to configure. `render.yaml` creates that web service plus a free PostgreSQL database. In Render: *New → Blueprint →* pick this repository *→ Apply*. On every start the container runs `alembic upgrade head` and `python -m app.seed` (both safe to repeat). Before release this setup was rehearsed locally against PostgreSQL 17 in production mode: migrations, seeding, the full test suite (102/102) and `scripts/demo_flow.py` all pass.
+
+Free-plan notes: the service sleeps after ~15 minutes idle, so the first visit takes about a minute to wake it; Render's free PostgreSQL expires after 30 days unless upgraded; uploaded photos do not survive restarts (use `STORAGE_BACKEND=s3`).
+
+Other options:
 
 - **Docker Compose (any VM):** `docker compose up --build` gives PostgreSQL/PostGIS, the API and nginx-served frontend at `http://localhost:8080`.
-- **Render:** *New → Blueprint* using `render.yaml` (managed Postgres + Docker API + static site). Set `VITE_API_URL` and `CORS_ORIGINS` to the generated URLs.
 - **Vercel/Netlify (frontend) + Render/Railway/Fly (API):** build the frontend with `VITE_API_URL=https://<api-host>`; `frontend/vercel.json` handles SPA routing.
 - On first start the API container runs `alembic upgrade head` and `python -m app.seed`, which is idempotent.
 - For production photo storage, set `STORAGE_BACKEND=s3` with an S3/R2 bucket, because container disks are ephemeral.

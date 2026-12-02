@@ -96,3 +96,20 @@ app.mount("/uploads", StaticFiles(directory=settings.upload_dir), name="uploads"
 def health():
     from .ml_service import forecaster
     return {"status": "ok", "model_loaded": forecaster.loaded, "environment": settings.environment}
+
+
+# Single-service deployment: serve the built React app (frontend/dist) from the same origin as the API.
+_static = Path(settings.static_dir) if settings.static_dir else None
+if _static and (_static / "index.html").exists():
+    from fastapi.responses import FileResponse
+
+    app.mount("/assets", StaticFiles(directory=_static / "assets"), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def spa(full_path: str):
+        if full_path.startswith(("api/", "uploads/")):
+            return JSONResponse(status_code=404, content={"detail": "Not found"})
+        candidate = (_static / full_path).resolve()
+        if full_path and candidate.is_file() and _static.resolve() in candidate.parents:
+            return FileResponse(candidate)  # favicon.svg etc.
+        return FileResponse(_static / "index.html")  # client-side routes like /consumer/orders/5
